@@ -1,0 +1,16 @@
+常用表情
+:white_check_mark: 
+:x: 
+:warning: 
+:bulb: 
+:rocket: 
+:fire: 
+:bug: 
+:smile: 
+:thumbsup: 
+:memo: 
+:gear: 
+:computer: 
+:calendar: 
+:hourglass: 
+:star: 

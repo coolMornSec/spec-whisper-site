@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人技术门户在线编辑器视觉稿 V2</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: rgba(255,255,255,0.84);
+      --text: #18212b;
+      --muted: #687280;
+      --line: rgba(24, 33, 43, 0.10);
+      --accent: #155e63;
+      --accent-soft: rgba(21, 94, 99, 0.08);
+      --olive: #60733b;
+      --shadow: 0 20px 48px rgba(65, 48, 31, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(21, 94, 99, 0.08), transparent 28%),
+        radial-gradient(circle at right, rgba(196, 120, 52, 0.10), transparent 24%),
+        linear-gradient(180deg, #f7f2ea 0%, #ece3d7 100%);
+    }
+    .shell {
+      width: min(1440px, calc(100vw - 40px));
+      height: calc(100vh - 32px);
+      margin: 16px auto;
+      padding: 16px;
+      border-radius: 34px;
+      background: rgba(255, 249, 241, 0.58);
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .nav span {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.74);
+      font-size: 13px;
+    }
+    .nav .active {
+      background: #132e33;
+      border-color: #132e33;
+      color: #fff;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+      min-height: 0;
+    }
+    .panel {
+      min-height: 0;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+    }
+    .sidebar, .content {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+      flex: 0 0 auto;
+    }
+    .header h2 { margin: 0 0 6px; font-size: 18px; }
+    .header p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .scroll {
+      min-height: 0;
+      overflow: auto;
+      padding: 14px;
+    }
+    .editor-nav {
+      display: grid;
+      gap: 12px;
+    }
+    .nav-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.84);
+    }
+    .nav-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .nav-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .nav-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .nav-card.active {
+      background: rgba(21, 94, 99, 0.08);
+      border-color: rgba(21, 94, 99, 0.12);
+    }
+    .content-hero {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(21, 94, 99, 0.06), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,252,246,0.92));
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .content-hero h2 {
+      margin: 14px 0 10px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .content-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+      max-width: 780px;
+    }
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 14px;
+    }
+    .mock-pane {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.86);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .mock-pane-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(248, 246, 242, 0.9);
+    }
+    .mock-code {
+      flex: 1;
+      padding: 18px;
+      background: #172026;
+      color: #eff5f5;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+    .mock-info {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .info-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.9);
+    }
+    .info-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .info-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #fff;
+      background: var(--olive);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">TP</div>
+        <div>
+          <h1>在线编辑器</h1>
+          <p>编辑器总览与内页承载分离，避免首页信息过重</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <span>首页</span>
+        <span>技术文档</span>
+        <span>AI 工具箱</span>
+        <span class="active">在线编辑器</span>
+        <span>科技军事</span>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel sidebar">
+        <div class="header">
+          <h2>编辑器列表</h2>
+          <p>左侧切换不同编辑器，右侧内部承载具体区域和说明。</p>
+        </div>
+        <div class="scroll">
+          <div class="editor-nav">
+            <article class="nav-card active">
+              <small>EDITOR</small>
+              <strong>JSON</strong>
+              <p>适合做格式化、校验、结构预览。</p>
+            </article>
+            <article class="nav-card">
+              <small>EDITOR</small>
+              <strong>HTML</strong>
+              <p>适合做源码编辑与预览分栏。</p>
+            </article>
+            <article class="nav-card">
+              <small>EDITOR</small>
+              <strong>LaTeX</strong>
+              <p>适合做公式输入与渲染预览。</p>
+            </article>
+            <article class="nav-card">
+              <small>EDITOR</small>
+              <strong>SQL</strong>
+              <p>适合做查询编辑、格式化与结果展示。</p>
+            </article>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel content">
+        <div class="content-hero">
+          <div class="eyebrow">EDITOR HUB / SPLIT WORKSPACE</div>
+          <h2>编辑器页才承载输入、预览与说明。</h2>
+          <p>首页只保留入口；真正的编辑、预览、格式化、校验和结果区域，都放在编辑器模块页内部。下面用 JSON 编辑器示意这一类页面的结构。</p>
+        </div>
+        <div class="scroll">
+          <div class="editor-layout">
+            <section class="mock-pane">
+              <div class="mock-pane-header">
+                <span>JSON Editor</span>
+                <span class="badge">预留中</span>
+              </div>
+              <div class="mock-code">{
+  "project": "personal-tech-portal",
+  "phase": 1,
+  "modules": [
+    "docs",
+    "toolbox",
+    "editors",
+    "intel"
+  ],
+  "layout": {
+    "home": "overview-only",
+    "modulePage": "internal-scroll"
+  }
+}</div>
+            </section>
+
+            <section class="mock-pane">
+              <div class="mock-pane-header">
+                <span>能力说明</span>
+                <span>右侧辅助区</span>
+              </div>
+              <div class="mock-info">
+                <article class="info-card">
+                  <small>FUTURE FEATURE</small>
+                  <strong>格式化与校验</strong>
+                  <p>后续支持一键格式化、结构校验和错误定位。</p>
+                </article>
+                <article class="info-card">
+                  <small>FUTURE FEATURE</small>
+                  <strong>结果预览</strong>
+                  <p>后续可加入结构树、折叠视图和复制导出能力。</p>
+                </article>
+                <article class="info-card">
+                  <small>LAYOUT RULE</small>
+                  <strong>模块页内部滚动</strong>
+                  <p>长内容、编辑区域和说明区域都在当前模块页内处理，不回流到首页。</p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

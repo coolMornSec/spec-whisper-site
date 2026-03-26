@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人技术门户视觉稿</title>
+  <style>
+    :root {
+      --bg: #efe7da;
+      --bg-soft: #f8f3ea;
+      --panel: rgba(255, 251, 245, 0.92);
+      --panel-strong: #fffdf9;
+      --text: #1f2933;
+      --muted: #5f6c78;
+      --line: rgba(31, 41, 51, 0.12);
+      --teal: #0f766e;
+      --orange: #c56a2d;
+      --olive: #556b2f;
+      --shadow: 0 18px 40px rgba(58, 42, 26, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --mono: "Consolas", "SFMono-Regular", monospace;
+      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(197, 106, 45, 0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 28%),
+        linear-gradient(180deg, #f5ede0 0%, #ebe2d4 100%);
+    }
+
+    .page {
+      width: min(1440px, calc(100vw - 48px));
+      margin: 24px auto 40px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 36px;
+      background: rgba(255, 248, 240, 0.56);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 4px 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0f766e, #1d8c83);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .nav .active {
+      background: #102f2c;
+      color: #fff;
+      border-color: #102f2c;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-main {
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.08), transparent 55%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 250, 244, 0.86));
+    }
+
+    .label {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.1);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-main h2 {
+      margin: 18px 0 14px;
+      font-size: 48px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-main p {
+      margin: 0;
+      max-width: 700px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      background: #102f2c;
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .hero-aside {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      background:
+        radial-gradient(circle at top right, rgba(197, 106, 45, 0.14), transparent 25%),
+        linear-gradient(180deg, rgba(255,255,255,0.78), rgba(252,248,242,0.94));
+    }
+
+    .status-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+    }
+
+    .status-card small,
+    .mini-card small,
+    .doc-card small {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-card strong {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .status-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .module-grid {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      padding: 18px;
+      min-height: 170px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(252,248,242,0.92));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .module-card h3 {
+      margin: 6px 0 8px;
+      font-size: 22px;
+    }
+
+    .module-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .module-card .tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #fff;
+      width: fit-content;
+    }
+
+    .teal { background: var(--teal); }
+    .orange { background: var(--orange); }
+    .olive { background: var(--olive); }
+    .slate { background: #4b5563; }
+
+    .side-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .mini-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .content-flow {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .docs-panel,
+    .aside-panel {
+      padding: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .doc-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .doc-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .doc-card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .doc-card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .doc-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .category-item,
+    .intel-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .category-item strong,
+    .intel-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .category-item p,
+    .intel-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .aside-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .dashboard,
+      .content-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">TP</div>
+        <div>
+          <h1>个人技术门户</h1>
+          <p>以自己高频使用为主的技术工作台与知识门户</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <span class="active">首页</span>
+        <span>技术文档</span>
+        <span>AI 工具箱</span>
+        <span>在线编辑器</span>
+        <span>科技军事</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="label">WORKBENCH / PHASE 1</div>
+        <h2>一个先服务自己，<br />再逐步向外分享的技术门户</h2>
+        <p>
+          第一阶段先把站点骨架、技术文档中心和常用入口搭起来。AI 工具箱、在线编辑器、科技军事资讯先保留独立模块位，
+          让整个站点从一开始就具备长期扩展的结构感。
+        </p>
+        <div class="hero-actions">
+          <div class="btn">进入技术文档</div>
+          <div class="btn secondary">查看模块规划</div>
+        </div>
+      </div>
+
+      <div class="panel hero-aside">
+        <div class="status-card">
+          <small>文档总数</small>
+          <strong>36</strong>
+          <p>最近更新于 2026-03-26，文档内容会成为首页内容流的核心来源。</p>
+        </div>
+        <div class="status-card">
+          <small>阶段进度</small>
+          <strong>1 / 4</strong>
+          <p>当前聚焦：整站架构、Markdown 文档系统与三个核心占位模块。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="panel module-grid">
+        <div class="module-card">
+          <div>
+            <small>CORE MODULE</small>
+            <h3>技术文档</h3>
+            <p>以 Markdown 驱动，支持分类、标签、更新时间和推荐阅读，作为第一阶段唯一完整可用模块。</p>
+          </div>
+          <span class="tag teal">已优先落地</span>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <small>PLACEHOLDER</small>
+            <h3>AI 工具箱</h3>
+            <p>图片高清修复、去水印、周公解梦、黄帝内经问答、午饭吃什么、翻译等能力先做导航卡片占位。</p>
+          </div>
+          <span class="tag orange">规划中</span>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <small>PLACEHOLDER</small>
+            <h3>在线编辑器</h3>
+            <p>JSON、HTML、LaTeX、SQL 编辑器先做总览页和详情占位页，后续逐步补真实能力。</p>
+          </div>
+          <span class="tag olive">预留中</span>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <small>PLACEHOLDER</small>
+            <h3>科技军事资讯</h3>
+            <p>先建立资讯聚合框架和信息源说明区，后续再接 RSS、API 或爬虫驱动的实时能力。</p>
+          </div>
+          <span class="tag slate">结构先行</span>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel mini-card">
+          <small>快捷入口</small>
+          <h3>今天从哪里开始</h3>
+          <ul>
+            <li>进入文档首页，查看最近更新</li>
+            <li>打开 AI 工具箱，确认下一步接入顺序</li>
+            <li>查看 JSON 编辑器占位页</li>
+          </ul>
+        </div>
+        <div class="panel mini-card">
+          <small>最近访问</small>
+          <h3>保留你的使用轨迹</h3>
+          <ul>
+            <li>Nuxt Content 入门</li>
+            <li>个人工作台设计思路</li>
+            <li>SQL 编辑器模块规划</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-flow">
+      <div class="panel docs-panel">
+        <div class="section-title">
+          <h3>最新技术文档</h3>
+          <span>文档模块是当前阶段的内容核心</span>
+        </div>
+        <div class="doc-list">
+          <article class="doc-card">
+            <small>FRONTEND / 2026-03-26</small>
+            <h4>Nuxt Content 入门与内容组织方式</h4>
+            <p>说明如何用 Markdown 驱动技术文档，并让首页、分类页和详情页共享同一套内容查询逻辑。</p>
+            <div class="doc-meta">
+              <span>#nuxt</span>
+              <span>#content</span>
+              <span>updated: 2026-03-26</span>
+            </div>
+          </article>
+          <article class="doc-card">
+            <small>AI / 2026-03-25</small>
+            <h4>提示词整理与问答工具设计笔记</h4>
+            <p>沉淀后续 AI 工具箱中问答类能力的提示词结构与输出策略，先以文档方式积累思路。</p>
+            <div class="doc-meta">
+              <span>#prompt</span>
+              <span>#ai</span>
+              <span>updated: 2026-03-25</span>
+            </div>
+          </article>
+          <article class="doc-card">
+            <small>NOTES / 2026-03-24</small>
+            <h4>个人技术工作台该如何设计才不容易废弃</h4>
+            <p>围绕首页信息密度、常用入口位置和长期维护成本，定义个人技术门户的结构原则。</p>
+            <div class="doc-meta">
+              <span>#workbench</span>
+              <span>#design</span>
+              <span>updated: 2026-03-24</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="aside-stack">
+        <div class="panel aside-panel">
+          <div class="section-title">
+            <h3>文档分类</h3>
+            <span>按主题快速进入</span>
+          </div>
+          <div class="category-grid">
+            <div class="category-item">
+              <strong>前端工程</strong>
+              <p>Nuxt、组件设计、状态管理、工程规范。</p>
+            </div>
+            <div class="category-item">
+              <strong>AI 笔记</strong>
+              <p>提示词、问答系统、工具接入和能力设计。</p>
+            </div>
+            <div class="category-item">
+              <strong>数据库</strong>
+              <p>SQL、建模、查询优化与在线编辑器规划。</p>
+            </div>
+            <div class="category-item">
+              <strong>杂项沉淀</strong>
+              <p>工作台结构、工具整理、长期使用经验。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel aside-panel">
+          <div class="section-title">
+            <h3>资讯模块预览</h3>
+            <span>第一阶段仅做结构保留</span>
+          </div>
+          <div class="aside-stack">
+            <div class="intel-card">
+              <strong>科技资讯区</strong>
+              <p>后续接入技术社区、产品更新、AI 相关新闻聚合。</p>
+            </div>
+            <div class="intel-card">
+              <strong>军事情报区</strong>
+              <p>后续聚合公开来源、专题追踪与时间线整理能力。</p>
+            </div>
+            <div class="intel-card">
+              <strong>信息源说明</strong>
+              <p>展示计划接入的来源与更新策略，而不是直接空白留白。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Phase 1 Mockup / 个人技术门户首页视觉稿</span>
+      <span>定位：自己高频使用，偶尔对外分享</span>
+    </footer>
+  </div>
+</body>
+</html>
